@@ -1,0 +1,238 @@
+{
+  "app_name": "acme-billing",
+  "target_url": "https://app.acmebilling.example/dashboard",
+  "platform": "web",
+  "captured_at": "2026-11-27T17:30:00Z",
+  "interactions": [
+    {
+      "timestamp_ms": 1764260000100,
+      "event_type": "click",
+      "source": "cdp",
+      "target": {
+        "role": "button",
+        "name": "Search Customers",
+        "value": null,
+        "selector": "#btn-search",
+        "app_name": null,
+        "window_title": null,
+        "bounds": null,
+        "attributes": {}
+      },
+      "page_url": "https://app.acmebilling.example/customers",
+      "metadata": {}
+    },
+    {
+      "timestamp_ms": 1764260002100,
+      "event_type": "click",
+      "source": "cdp",
+      "target": {
+        "role": "button",
+        "name": "Refund Invoice",
+        "value": null,
+        "selector": "#btn-refund",
+        "app_name": null,
+        "window_title": null,
+        "bounds": null,
+        "attributes": {}
+      },
+      "page_url": "https://app.acmebilling.example/invoices/inv_8921",
+      "metadata": {}
+    },
+    {
+      "timestamp_ms": 1764260005200,
+      "event_type": "click",
+      "source": "cdp",
+      "target": {
+        "role": "button",
+        "name": "Refund Invoice",
+        "value": null,
+        "selector": "#btn-refund",
+        "app_name": null,
+        "window_title": null,
+        "bounds": null,
+        "attributes": {}
+      },
+      "page_url": "https://app.acmebilling.example/invoices/inv_9044",
+      "metadata": {}
+    },
+    {
+      "timestamp_ms": 1764260008100,
+      "event_type": "submit",
+      "source": "cdp",
+      "target": {
+        "role": "button",
+        "name": "Create Support Ticket",
+        "value": null,
+        "selector": "#ticket-form",
+        "app_name": null,
+        "window_title": null,
+        "bounds": null,
+        "attributes": {}
+      },
+      "page_url": "https://app.acmebilling.example/tickets/new",
+      "metadata": {}
+    },
+    {
+      "timestamp_ms": 1764260012000,
+      "event_type": "click",
+      "source": "cdp",
+      "target": {
+        "role": "button",
+        "name": "Load Account Usage",
+        "value": null,
+        "selector": "#btn-usage",
+        "app_name": null,
+        "window_title": null,
+        "bounds": null,
+        "attributes": {}
+      },
+      "page_url": "https://app.acmebilling.example/usage",
+      "metadata": {}
+    }
+  ],
+  "network_calls": [
+    {
+      "timestamp_ms": 1764260000050,
+      "method": "GET",
+      "url": "https://app.acmebilling.example/static/bundle.8f2a.js",
+      "request_headers": {},
+      "request_body": null,
+      "status_code": 200,
+      "response_headers": {},
+      "response_body": null,
+      "resource_type": "script"
+    },
+    {
+      "timestamp_ms": 1764260000080,
+      "method": "POST",
+      "url": "https://api.segment.io/v1/t",
+      "request_headers": {},
+      "request_body": null,
+      "status_code": 200,
+      "response_headers": {},
+      "response_body": null,
+      "resource_type": "fetch"
+    },
+    {
+      "timestamp_ms": 1764260000340,
+      "method": "GET",
+      "url": "https://app.acmebilling.example/api/v1/customers?q=acme&active=true&limit=25",
+      "request_headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.redacted.sig",
+        "Accept": "application/json"
+      },
+      "request_body": null,
+      "status_code": 200,
+      "response_headers": {},
+      "response_body": {
+        "items": [
+          {
+            "id": "cus_101",
+            "email": "ops@acme.example"
+          }
+        ],
+        "total": 1
+      },
+      "resource_type": "fetch"
+    },
+    {
+      "timestamp_ms": 1764260002450,
+      "method": "POST",
+      "url": "https://app.acmebilling.example/api/v1/invoices/inv_8921/refund",
+      "request_headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.redacted.sig",
+        "X-CSRF-Token": "csrf_918273645",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "amount_cents": 4900,
+        "reason": "duplicate_charge",
+        "notify_customer": true
+      },
+      "status_code": 200,
+      "response_headers": {},
+      "response_body": {
+        "refund_id": "re_551",
+        "status": "succeeded"
+      },
+      "resource_type": "fetch"
+    },
+    {
+      "timestamp_ms": 1764260005510,
+      "method": "POST",
+      "url": "https://app.acmebilling.example/api/v1/invoices/inv_9044/refund",
+      "request_headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.redacted.sig",
+        "X-CSRF-Token": "csrf_918273645",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "amount_cents": 1200,
+        "reason": "requested_by_customer"
+      },
+      "status_code": 200,
+      "response_headers": {},
+      "response_body": {
+        "refund_id": "re_552",
+        "status": "succeeded"
+      },
+      "resource_type": "fetch"
+    },
+    {
+      "timestamp_ms": 1764260008420,
+      "method": "POST",
+      "url": "https://app.acmebilling.example/api/v1/tickets",
+      "request_headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.redacted.sig",
+        "X-CSRF-Token": "csrf_918273645",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "subject": "Invoice discrepancy",
+        "customer_email": "billing@client.example",
+        "priority": "high",
+        "tags": [
+          "billing",
+          "urgent"
+        ]
+      },
+      "status_code": 201,
+      "response_headers": {},
+      "response_body": {
+        "ticket_id": "tkt_401",
+        "status": "open"
+      },
+      "resource_type": "fetch"
+    },
+    {
+      "timestamp_ms": 1764260012300,
+      "method": "POST",
+      "url": "https://app.acmebilling.example/graphql",
+      "request_headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.redacted.sig",
+        "Content-Type": "application/json",
+        "Apollo-Require-Preflight": "true"
+      },
+      "request_body": {
+        "operationName": "GetAccountUsage",
+        "query": "query GetAccountUsage($accountId: ID!, $month: String!) { usage(accountId: $accountId, month: $month) { seats apiCalls } }",
+        "variables": {
+          "accountId": "acct_77",
+          "month": "2026-11"
+        }
+      },
+      "status_code": 200,
+      "response_headers": {},
+      "response_body": {
+        "data": {
+          "usage": {
+            "seats": 18,
+            "apiCalls": 42190
+          }
+        }
+      },
+      "resource_type": "fetch"
+    }
+  ],
+  "accessibility_snapshot": []
+}
